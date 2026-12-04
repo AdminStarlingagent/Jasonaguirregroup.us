@@ -463,3 +463,7 @@ strong { color: var(--ink); font-weight: 500; }
   .ld-brand img { width: 150px; }
   .ld-cta { justify-content: center; white-space: normal; flex-wrap: wrap; }
 }
+.sponsor-bar-lo { font-family: var(--sans); font-size: .6rem; letter-spacing: .1em; color: var(--ink-soft); white-space: nowrap; padding-left: 1.1rem; border-left: 1px solid var(--line); }
+.ld-lo { font-size: .78rem; line-height: 1.45; color: var(--ink); }
+@media (max-width: 700px) { .sponsor-bar-lo { display: inline; padding-left: .7rem; font-size: .56rem; letter-spacing: .04em; } }
+@media (max-width: 900px) { .ld-brand { flex-wrap: wrap; } .ld-lo { width: 100%; } }
