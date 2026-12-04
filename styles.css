@@ -438,3 +438,28 @@ strong { color: var(--ink); font-weight: 500; }
 .sponsor-bar-ad { font-family: var(--sans); font-size: .54rem; letter-spacing: .14em; text-transform: uppercase; color: var(--stone); white-space: nowrap; }
 .has-bar .nav { top: var(--sponsor-h); }
 @media (max-width: 700px) { :root { --sponsor-h: 46px; } .sponsor-bar { gap: .7rem; } .sponsor-bar-label, .sponsor-bar-ad { display: none; } .sponsor-bar-logo { height: 23px; } }
+
+/* ---- loanDepot ad #2: in-content spotlight card (MSA placement) ---- */
+.ld-spot { background: var(--ivory); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(2.6rem, 5vw, 4rem) 0; }
+.ld-card { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(1.4rem, 3vw, 2.8rem); max-width: 1080px; margin: 0 auto; background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 14px; padding: 2.4rem clamp(1.4rem, 3vw, 2.6rem) 2rem; box-shadow: var(--shadow-sm); transition: transform .3s ease, box-shadow .3s ease; }
+.ld-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.ld-tag { position: absolute; top: .8rem; right: 1.1rem; font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: var(--stone); }
+.ld-brand { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; padding-right: clamp(1rem, 2.5vw, 2.4rem); border-right: 1px solid var(--line); }
+.ld-brand img { width: 190px; height: auto; }
+.ld-partner { font-size: .62rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-deep); line-height: 1.6; }
+.ld-partner em { font-style: normal; color: var(--stone); }
+.ld-copy h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: .45rem; }
+.ld-copy p { font-size: .95rem; line-height: 1.6; }
+.ld-copy .ld-en { margin-top: .35rem; font-size: .85rem; color: var(--stone); }
+.ld-cta { display: inline-flex; align-items: center; gap: .6rem; background: var(--ink); color: #fff; padding: 1rem 1.5rem; font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; transition: background .3s ease; }
+.ld-cta small { font-size: .62rem; letter-spacing: .12em; color: var(--gold-soft); }
+.ld-cta svg { width: 15px; height: 15px; }
+.ld-card:hover .ld-cta { background: var(--gold-deep); }
+.ld-fine { max-width: 1080px; margin: 1rem auto 0; font-size: .7rem; line-height: 1.55; letter-spacing: .02em; color: var(--stone); text-align: center; }
+.ld-fine a { text-decoration: underline; }
+@media (max-width: 900px) {
+  .ld-card { grid-template-columns: 1fr; text-align: left; padding-top: 2.6rem; }
+  .ld-brand { flex-direction: row; align-items: center; gap: 1rem; padding: 0 0 1.2rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  .ld-brand img { width: 150px; }
+  .ld-cta { justify-content: center; white-space: normal; flex-wrap: wrap; }
+}
