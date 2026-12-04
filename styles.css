@@ -467,3 +467,7 @@ strong { color: var(--ink); font-weight: 500; }
 .ld-lo { font-size: .78rem; line-height: 1.45; color: var(--ink); }
 @media (max-width: 700px) { .sponsor-bar-lo { display: inline; padding-left: .7rem; font-size: .56rem; letter-spacing: .04em; } }
 @media (max-width: 900px) { .ld-brand { flex-wrap: wrap; } .ld-lo { width: 100%; } }
+.ld-contact { max-width: 1080px; margin: 1.1rem auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem .8rem; font-size: .86rem; color: var(--ink-soft); }
+.ld-contact a { color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--gold-soft); }
+.ld-contact a:hover { color: var(--gold-deep); }
+@media (max-width: 560px) { .ld-contact span[aria-hidden] { display: none; } .ld-contact { flex-direction: column; align-items: center; gap: .3rem; } }
