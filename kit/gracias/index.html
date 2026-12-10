@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu kit está listo | Máquina de Leads con IA</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>
+  window.JAG_PIXEL_ID = "PIXEL_ID";
+  if (/^\d{6,}$/.test(window.JAG_PIXEL_ID)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.JAG_PIXEL_ID); fbq('track', 'PageView');
+  }
+</script>
+<style>
+  :root{--red:#CE2843;--ink:#1d1d22;--muted:#56565e;--line:#e4e4ea;--bg:#f5f5f8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+  header{padding:22px 0}
+  .logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+  .logo small{font-size:8px;letter-spacing:2.5px;font-weight:700}
+  .logo b{font-size:30px;font-weight:900;color:var(--red);letter-spacing:-1.5px}
+  .card{background:#fff;border-radius:24px;padding:34px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(29,29,34,.08);margin-bottom:22px}
+  .pill{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:12px;letter-spacing:2.2px;padding:7px 14px;border-radius:99px}
+  h1{font-size:clamp(32px,5vw,46px);letter-spacing:-1.5px;line-height:1.05;margin:16px 0 10px}
+  p{font-size:17px;line-height:1.55;color:var(--muted)}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:900;font-size:18px;border-radius:14px;padding:17px;margin-top:14px}
+  .primary{background:var(--red);color:#fff}
+  .dark{background:var(--ink);color:#fff}
+  .step{display:flex;gap:16px;align-items:flex-start;margin:16px 0}
+  .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .step p{margin:4px 0 0}
+  footer{padding:10px 0 40px;font-size:12.5px;color:#8a8a92;text-align:center}
+  footer a{color:#8a8a92}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo"><small>EST. 2018</small><b>JAG</b><small>REAL ESTATE</small></div></div></header>
+<main class="wrap">
+  <section class="card">
+    <span class="pill">¡LISTO!</span>
+    <h1 id="hi">Tu kit está listo</h1>
+    <p>Descárgalo aquí. También te lo mandamos por correo para que lo tengas a la mano.</p>
+    <a class="btn primary" href="/kit/Kit-10-Anuncios-JAG.pdf" download>Descargar el kit (PDF)</a>
+  </section>
+
+  <section class="card">
+    <h2 style="margin:0;font-size:26px;letter-spacing:-.5px">Siguiente paso: únete gratis a la comunidad</h2>
+    <p>El anuncio es solo la mitad. En <b>Máquina de Leads con IA</b> te enseño a conectar tus anuncios al CRM y a contestar cada lead en segundos con IA.</p>
+    <div class="step"><div class="n">1</div><div><b>Entra gratis</b><p>Comunidad para agentes que hablan español y la Lección 1 del Módulo 1.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Comparte tu primer anuncio</b><p>Súbelo a la comunidad y lo revisamos juntos.</p></div></div>
+    <div class="step"><div class="n">3</div><div><b>Hazte Premium cuando estés listo ($47/mes)</b><p>Módulo 1 completo y la llamada en vivo de cada martes a las 7:00 PM (hora de Houston).</p></div></div>
+    <a class="btn dark" href="https://www.skool.com/maquina-de-leads/about">Unirme gratis a la comunidad</a>
+  </section>
+</main>
+<footer>Jason Aguirre Group · eXp Realty · Houston, TX · <a href="/privacy">Privacidad</a> · <a href="/terms">Términos</a></footer>
+<script>
+  try { const n = sessionStorage.getItem('jag_kit_name'); if (n) document.getElementById('hi').textContent = '¡Listo, ' + n + '! Tu kit está aquí'; } catch (_) {}
+  try { if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'Kit 10 anuncios' }); } catch (_) {}
+</script>
+</body>
+</html>
