@@ -61,6 +61,22 @@
   .who p{margin:0;color:var(--muted);line-height:1.5;font-size:15px}
   .bio{display:flex;gap:18px;align-items:center;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
   .bio .av{flex:none;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .plans{padding:52px 0;border-top:1px solid var(--line)}
+  .plans h2{font-size:34px;letter-spacing:-1px;margin:0 0 8px;text-align:center}
+  .plans-sub{color:var(--muted);text-align:center;font-size:17px;margin:0 auto 28px;max-width:620px;line-height:1.5}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:820px;margin:0 auto}
+  .plan{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+  .plan.best{border-color:var(--red);box-shadow:0 18px 50px rgba(206,40,67,.14)}
+  .pname{font-weight:900;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+  .price{font-size:48px;font-weight:900;letter-spacing:-2px;margin:6px 0 10px}
+  .price span{font-size:18px;color:var(--muted);letter-spacing:0;font-weight:700}
+  .plan ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+  .plan li{padding-left:28px;position:relative;margin:10px 0;font-size:15.5px;line-height:1.45}
+  .plan li:before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:900}
+  .pbtn{display:block;text-align:center;text-decoration:none;font-weight:900;border-radius:14px;padding:15px;background:var(--red);color:#fff}
+  .pbtn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+  .terms{max-width:820px;margin:22px auto 0;font-size:13.5px;color:var(--muted);line-height:1.55;text-align:center}
+  @media (max-width:860px){.pgrid{grid-template-columns:1fr}}
   footer{padding:26px 0 40px;font-size:12.5px;color:#8a8a92;text-align:center}
   @media (max-width:860px){
     .hero{grid-template-columns:1fr;gap:28px}
@@ -145,7 +161,36 @@
   </div>
 </div></section>
 
-<footer>Jason Aguirre Group · eXp Realty · 5373 W Alabama St, Suite 448, Houston, TX · <a href="/privacy">Privacidad</a> · <a href="/terms">Términos</a><br>Material educativo para agentes con licencia. No afiliado ni respaldado por Meta.</footer>
+<section class="plans"><div class="wrap">
+  <h2>Máquina de Leads con IA</h2>
+  <p class="plans-sub">Comunidad en línea para agentes inmobiliarios que hablan español. Únete gratis y sube a Premium cuando estés listo.</p>
+  <div class="pgrid">
+    <div class="plan">
+      <div class="pname">Gratis</div>
+      <div class="price">$0</div>
+      <ul>
+        <li>Comunidad de agentes que hablan español</li>
+        <li>Lección 1: cómo funciona la Máquina de Leads</li>
+        <li>Kit: 10 anuncios en español (PDF)</li>
+      </ul>
+      <a class="pbtn ghost" href="#form">Empezar con el kit gratis</a>
+    </div>
+    <div class="plan best">
+      <div class="pname">Premium</div>
+      <div class="price">$47<span>/mes</span></div>
+      <ul>
+        <li>Todo lo del plan gratis</li>
+        <li>Módulo 1 completo: 7 lecciones paso a paso</li>
+        <li>Llamada en vivo cada martes, 7:00 PM (hora de Houston)</li>
+        <li>Revisamos tus anuncios y mensajes de IA contigo</li>
+      </ul>
+      <a class="pbtn" href="https://www.skool.com/maquina-de-leads/about">Unirme a la comunidad</a>
+    </div>
+  </div>
+  <p class="terms">Premium se cobra cada mes a través de Skool. Sin contratos: cancela cuando quieras desde tu cuenta de Skool y no se te vuelve a cobrar en el siguiente ciclo. Preguntas sobre tu membresía o cobros: <a href="mailto:jason.aguirre@jasonhoustonrealty.com">jason.aguirre@jasonhoustonrealty.com</a> · (832) 702-3574.</p>
+</div></section>
+
+<footer>Jason Aguirre Group LLC · eXp Realty · 5373 W Alabama St, Suite 448, Houston, TX · (832) 702-3574 · <a href="mailto:jason.aguirre@jasonhoustonrealty.com">jason.aguirre@jasonhoustonrealty.com</a><br><a href="/privacy">Privacidad</a> · <a href="/terms">Términos</a> · Material educativo para agentes con licencia. No afiliado ni respaldado por Meta.</footer>
 
 <script>
   const HOOK = "https://hooks.zapier.com/hooks/catch/15764516/CKODaGCfrDbvYq0GH/";
