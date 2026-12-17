@@ -9,116 +9,85 @@
 <style>
 @font-face{font-family:"Bricolage";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Instrument";src:url("fonts/instrument.woff2") format("woff2");font-weight:400 700;font-display:swap}
-:root{--wall:#2e1a33;--wall2:#422849;--ink:#241528;--soft:#66586a;--paper:#f5f2f7;--card:#fff;--line:#d5ccd9;
---light:#ffc247;--lightpale:#ffe9b8;--act:#8a2f5d;--actd:#6f2249;--err:#a8201a;
---disp:"Bricolage",system-ui,sans-serif;--body:"Instrument",system-ui,sans-serif;--p:0}
+
+:root{--wall:#2e1a33;--wall2:#4a2f52;--ink:#241528;--soft:#66586a;--paper:#f5f2f7;--line:#d5ccd9;--light:#ffc247;--lightpale:#ffe9b8;--act:#8a2f5d;--actd:#6f2249;--err:#a8201a;
+--disp:"Bricolage",system-ui,sans-serif;--body:"Instrument",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;font:400 17px/1.5 var(--body);color:var(--ink);background:var(--paper)}
-button,input,select{font:inherit;color:inherit}
-h1,h2,p{margin:0}
+body{margin:0;font:400 17px/1.5 var(--body);color:var(--ink);background:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}h1,h2,p{margin:0}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--act);outline-offset:3px}
-.shell{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;min-height:100vh}
-
-/* the wall: door opens a little with every answer */
-.wall{background:var(--wall);color:#fff;padding:32px 40px 40px;display:flex;flex-direction:column;gap:28px;overflow:hidden}
-.wall :focus-visible{outline-color:var(--light)}
-.brand{font:700 24px/1 var(--disp);display:flex;align-items:center;gap:10px}
-.brand svg{width:22px;height:28px}
+header{background:var(--wall);color:#fff;padding:14px 24px 18px}header :focus-visible{outline-color:var(--light)}
+.bar{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto}
+.brand{font:700 23px/1 var(--disp);display:flex;align-items:center;gap:9px}.brand svg{width:21px;height:27px}
 .tag{font:600 13px/1 var(--body);border:1px solid #a58dac;border-radius:4px;padding:4px 7px;color:#eadff0}
-.wall h1{font:700 clamp(32px,3.5vw,48px)/1.08 var(--disp);letter-spacing:-.02em;text-wrap:balance;max-width:13ch}
-.intro p{margin-top:14px;color:#dccfe1;max-width:40ch}
-.scene{flex:1;min-height:210px;display:flex;align-items:flex-end;justify-content:center;position:relative;border-bottom:2px solid #6b4d73;margin:0 -40px}
-.door{width:122px;height:200px;position:relative;perspective:620px}
-.gap{position:absolute;inset:0;border-radius:61px 61px 0 0;background:linear-gradient(var(--lightpale),var(--light));box-shadow:0 0 calc(var(--p)*80px) rgba(255,194,71,calc(var(--p)*.6))}
-.leaf{position:absolute;inset:0;border-radius:61px 61px 0 0;background:var(--wall2);border:2px solid #7c5c85;transform-origin:left;transform:rotateY(calc(-6deg - var(--p)*88deg));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.leaf:after{content:"";position:absolute;right:12px;top:54%;width:9px;height:9px;border-radius:50%;background:var(--light)}
-.est{min-height:104px}
-.est .lab{color:#dccfe1;font-size:16px}
-.est .num{font:700 clamp(38px,4.2vw,58px)/1.1 var(--disp);letter-spacing:-.025em;color:var(--light);font-variant-numeric:tabular-nums}
-.est .how{font-size:14px;color:#cdbcd3;margin-top:4px;max-width:46ch}
-
-/* questions */
-.ask{display:flex;flex-direction:column;padding:28px clamp(20px,6vw,88px) 28px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
-.plain{background:none;border:0;padding:10px 0;cursor:pointer;font-weight:600;color:var(--act);min-height:44px}
-.plain:hover{text-decoration:underline}
-.step{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:620px;width:100%;padding:28px 0 40px}
-.count{color:var(--soft);font-size:15px;margin-bottom:8px}
-.step h2{font:700 clamp(27px,3vw,38px)/1.15 var(--disp);letter-spacing:-.015em;text-wrap:balance;outline:none}
-.hint{color:var(--soft);margin-top:10px;max-width:54ch}
-.body{margin-top:28px}
-.money{display:flex;align-items:baseline;gap:4px;border-bottom:3px solid var(--ink);font:700 44px/1.2 var(--disp);padding-bottom:4px}
+.plain{background:none;border:0;padding:10px 0;cursor:pointer;font-weight:600;color:var(--act);min-height:44px}.plain:hover{text-decoration:underline}
+header .plain{color:var(--light)}
+.hero{text-align:center;max-width:720px;margin:20px auto 12px}
+.hero h1{font:700 clamp(29px,4.4vw,46px)/1.1 var(--disp);letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:10px auto 0;color:#dccfe1;max-width:48ch}
+.doors{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.doors i{width:13px;height:20px;border-radius:7px 7px 1px 1px;background:var(--wall2);transition:background .4s}.doors i.on{background:var(--light)}
+main{flex:1;width:100%;max-width:780px;margin:0 auto;padding:10px 20px 44px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--soft);font-size:15px}.top span:last-child{min-width:44px}
+h2{font:700 clamp(25px,3.4vw,36px)/1.15 var(--disp);letter-spacing:-.015em;text-wrap:balance;outline:none;margin-top:12px}
+.hint{color:var(--soft);margin:8px auto 0;max-width:52ch}
+.body{margin:26px auto 0}
+.tiles{display:grid;grid-template-columns:repeat(var(--n),minmax(0,158px));justify-content:center;gap:18px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;height:204px;padding:0 10px 16px;border:0;border-radius:80px 80px 8px 8px;background:#e6dcea;font-weight:600;line-height:1.25;cursor:pointer;transition:background .2s,box-shadow .2s}
+.tile span{min-height:2.5em;display:flex;align-items:center}
+.tile svg{width:74px;height:62px}
+.tile:hover,.tile[aria-pressed=true]{background:var(--light);box-shadow:0 0 34px rgba(255,194,71,.6)}
+.alt{margin-top:16px}
+.slide{max-width:520px}
+.money{display:inline-flex;align-items:baseline;justify-content:center;border-bottom:3px solid var(--ink);font:700 46px/1.2 var(--disp)}
 .money:focus-within{border-color:var(--act)}
-.money input{border:0;background:none;width:100%;min-width:0;padding:0;outline:none;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;height:44px;margin:18px 0 0;accent-color:var(--act);cursor:pointer}
+.money input{border:0;background:none;width:5.2em;padding:0 0 0 4px;outline:none;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:16px 0 0;accent-color:var(--act);cursor:pointer}
 .ends{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}
-.opts{border-top:1px solid var(--line)}
-.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:17px 12px;min-height:60px;cursor:pointer;font-weight:600;font-size:18px;transition:background .15s,padding .15s}
-.opt:hover,.opt[aria-pressed=true]{background:var(--lightpale);padding-left:20px}
-.opt svg{width:18px;flex:none;stroke:var(--act)}
-.f{margin-bottom:18px}
-.f label{display:block;font-weight:600;margin-bottom:6px}
-.f input,.f select{width:100%;height:54px;border:1.5px solid #9b8ca0;border-radius:8px;background:var(--card);padding:0 14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.bad input,.bad select{border-color:var(--err)}
-.msg{color:var(--err);font-size:15px;margin-top:6px}
-.consent{display:flex;gap:12px;font-size:15px;line-height:1.45;color:#4c3f50;margin:4px 0 22px;cursor:pointer}
-.consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--act)}
-.go{display:inline-flex;align-items:center;justify-content:center;background:var(--act);color:#fff;border:0;border-radius:8px;min-height:56px;padding:0 30px;font-weight:700;font-size:18px;cursor:pointer;margin-top:26px;text-decoration:none}
+.eq{margin-top:16px;min-height:3em;color:var(--soft);font-size:16px}.eq b{color:var(--ink)}
+.go{display:inline-flex;align-items:center;justify-content:center;background:var(--act);color:#fff;border:0;border-radius:8px;min-height:58px;min-width:260px;padding:0 30px;font-weight:700;font-size:19px;cursor:pointer;margin-top:18px;text-decoration:none}
 .go:hover{background:var(--actd)}.go[disabled]{opacity:.6;cursor:wait}
-form .go{margin-top:0}
+form{max-width:430px;text-align:left}form .go{width:100%;margin-top:6px}
+.f{margin-bottom:16px}.f label{display:block;font-weight:600;margin-bottom:6px}
+.f input,.f select{width:100%;height:56px;border:1.5px solid #9b8ca0;border-radius:8px;background:#fff;padding:0 14px;font-size:18px}
+.bad input,.bad select{border-color:var(--err)}.msg{color:var(--err);font-size:15px;margin-top:6px}
+.consent{display:flex;gap:12px;font-size:15px;line-height:1.45;color:#4c3f50;margin:4px 0 18px;cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--act)}
 .hp{position:absolute;left:-9999px}
-.note{background:var(--lightpale);border-radius:8px;padding:14px 16px;margin-top:24px;font-size:16px}
-.sum{margin:26px 0 0;border-top:1px solid var(--line)}
-.sum div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--line)}
-.sum dt{color:var(--soft)}.sum dd{margin:0;font-weight:600;text-align:right}
-footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
-footer summary{cursor:pointer;font-weight:600;color:var(--ink);padding:8px 0}
-footer details p{margin:6px 0 10px;max-width:72ch}
-
-@media(max-width:860px){
- .shell{display:block}
- .wall{padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:14px 18px}
- .brand{grid-column:1/-1}
- .intro{grid-column:1/-1}.wall h1{font-size:33px;max-width:none}.intro p{margin-top:8px;font-size:16px}
- .later .intro{display:none}
- .scene{order:2;min-height:0;margin:0;border:0;align-self:end}
- .door{width:58px;height:92px;perspective:300px}
- .leaf:after{width:6px;height:6px;right:7px}
- .est{order:1;min-height:0}.est .num{font-size:38px}.est .lab{font-size:15px}
- .ask{padding:8px 20px 24px}
- .step{padding:14px 0 32px;display:block}
- .go{width:100%}
- .wall h1{font-size:28px}.wall{gap:10px 18px;padding-bottom:16px}
- #lang{position:absolute;top:9px;right:20px;color:var(--light)}
- .shell:not(.later) .top{display:contents}.shell:not(.later) #back{display:none}
- .body{margin-top:18px}.money{font-size:38px}input[type=range]{margin-top:8px}.money+input+.ends+.go{margin-top:16px}
+.open{width:250px;height:300px;margin:26px auto 0;border-radius:125px 125px 0 0;background:linear-gradient(var(--lightpale),var(--light));box-shadow:0 0 70px rgba(255,194,71,.65);display:flex;flex-direction:column;justify-content:center;padding:50px 22px 0}
+.open b{font:700 43px/1.15 var(--disp);letter-spacing:-.025em}
+.how{font-size:15px;color:var(--soft);max-width:48ch;margin:20px auto 0}
+.note{background:var(--lightpale);border-radius:8px;padding:13px 16px;margin:20px auto 0;max-width:480px;font-size:16px}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding:14px 20px 20px;text-align:center}
+footer details{max-width:68ch;margin:0 auto}footer summary{cursor:pointer;font-weight:600;color:var(--ink);padding:8px 0}footer details p{margin:4px 0 10px}
+@media(max-width:620px){
+ header{padding:8px 18px 14px}.hero{margin:8px auto 8px}.hero p{font-size:16px;margin-top:6px}
+ .tiles{gap:12px;grid-template-columns:repeat(2,minmax(0,150px))}.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .tile{height:164px;padding:0 8px 10px;gap:6px;font-size:16px}.three .tile{font-size:15px;height:172px;border-radius:60px 60px 8px 8px}.three .tile span{min-height:3.75em}
+ .tile svg{width:64px;height:54px}.body{margin-top:18px}main{padding:0 18px 32px}h2{margin-top:4px}.go{width:100%}
+ .open{width:210px;height:250px}.open b{font-size:38px}
 }
-@media(max-width:480px){.two{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="shell" id="shell">
-  <aside class="wall">
-    <div class="brand">
-      <svg viewBox="0 0 22 28" aria-hidden="true"><path d="M1 28V11a10 10 0 0 1 20 0v17z" fill="#ffc247"/><path d="M1 28V11A10 10 0 0 1 11 1v22z" fill="#8a2f5d"/></svg>
-      <span id="brand"></span><span class="tag" id="demoTag">Demo</span>
-    </div>
-    <div class="intro"><h1 data-t="h1"></h1><p data-t="intro"></p></div>
-    <div class="scene" aria-hidden="true"><div class="door"><div class="gap"></div><div class="leaf"></div></div></div>
-    <div class="est"><p class="lab" data-t="estLab"></p><p class="num" id="num"></p><p class="how" data-t="estHow"></p></div>
-  </aside>
-  <main class="ask">
-    <div class="top"><button class="plain" id="back" type="button" data-t="back"></button><button class="plain" id="lang" type="button"></button></div>
-    <section class="step" id="step"></section>
-    <footer>
-      <p id="legal"></p>
-      <details><summary data-t="discT"></summary><p data-t="disc1"></p><p data-t="disc2"></p></details>
-      <details><summary data-t="privT"></summary><p data-t="priv"></p></details>
-    </footer>
-  </main>
-</div>
+<header>
+  <div class="bar">
+    <div class="brand"><svg viewBox="0 0 22 28" aria-hidden="true"><path d="M1 28V11a10 10 0 0 1 20 0v17z" fill="#ffc247"/><path d="M1 28V11A10 10 0 0 1 11 1v22z" fill="#b24a7c"/></svg><span id="brand"></span><span class="tag" id="demoTag">Demo</span></div>
+    <button class="plain" id="lang" type="button"></button>
+  </div>
+  <div class="hero" id="hero"><h1 data-t="h1"></h1><p data-t="intro"></p></div>
+  <div class="doors" id="doors" aria-hidden="true"></div>
+</header>
+<main>
+  <div class="top" id="top"><button class="plain" id="back" type="button" data-t="back"></button><span id="count"></span><span></span></div>
+  <section id="step"></section>
+</main>
+<footer>
+  <p id="legal"></p>
+  <details><summary data-t="discT"></summary><p data-t="disc1"></p><p data-t="disc2"></p></details>
+  <details><summary data-t="privT"></summary><p data-t="priv"></p></details>
+</footer>
 
 <script>
 /* ============================================================
@@ -138,142 +107,139 @@ const CONFIG = {
 };
 /* ============================================================ */
 
-const DEMO = !CONFIG.webhookUrl;
-const T = {
- es:{title:"Valor de su casa",h1:"Su casa ha estado ahorrando por usted.",intro:"Siete preguntas cortas y verá un estimado de lo que podría pedir prestado sobre su casa. Este paso no revisa su crédito.",
- estLab:"Podría tener disponible hasta",estHow:`Estimado: ${Math.round(CONFIG.maxLtv*100)}% del valor de la casa menos lo que debe. No es una oferta ni una aprobación.`,
+const DEMO=!CONFIG.webhookUrl, PCT=Math.round(CONFIG.maxLtv*100);
+const T={
+ es:{title:"Valor de su casa",h1:"Su casa ha estado ahorrando por usted.",intro:"Conteste unas preguntas y vea cuánto podría pedir prestado. Este paso no revisa su crédito.",
  back:"Atrás",other:"English",count:(a,b)=>`Pregunta ${a} de ${b}`,next:"Continuar",
- value:["¿Cuánto vale su casa hoy?","Un aproximado está bien. Puede mover la barra o escribir la cantidad."],
- owe:["¿Cuánto debe todavía de la casa?","Sume todos los préstamos sobre la propiedad. Si ya la pagó, deje $0."],
- goal:["¿Para qué usaría el dinero?","",{debt:"Pagar deudas con interés alto",reno:"Arreglar o ampliar la casa",invest:"Comprar otra propiedad",reserve:"Tener un fondo disponible",other:"Otra cosa"}],
- use:["¿Cómo usa esta propiedad?","",{primary:"Vivo aquí",second:"Es mi segunda casa",rental:"La rento o es inversión"}],
- credit:["¿Cómo está su crédito?","Díganos lo que usted cree. No vamos a consultarlo ahora.",{top:"Excelente, 740 o más",good:"Bueno, de 680 a 739",fair:"Regular, de 620 a 679",low:"Menos de 620",unk:"No estoy seguro"}],
- state:["¿En qué estado está la casa?","Las reglas para estos préstamos cambian según el estado."],pick:"Elija un estado",pickErr:"Elija el estado donde está la casa.",
- noState:"Este prestamista todavía no trabaja en ese estado, así que no le pediremos sus datos.",
- contact:["¿A dónde le enviamos su estimado?","Un asesor de préstamos revisará sus respuestas y le dirá qué opciones tiene."],
- first:"Nombre",last:"Apellido",email:"Correo electrónico",phone:"Teléfono",
- eFirst:"Escriba su nombre.",eLast:"Escriba su apellido.",eEmail:"Revise el correo, por ejemplo nombre@correo.com.",ePhone:"Escriba un teléfono de 10 números.",
- consent:l=>`Acepto que ${l} me llame y me envíe mensajes de texto a este número sobre mi solicitud, incluso con sistemas automáticos o voz artificial. No es obligatorio para obtener un préstamo. Pueden aplicar tarifas de mensajes y datos. Responda STOP para cancelar.`,
- theLender:"el prestamista",send:"Enviar mi solicitud",sending:"Enviando…",fail:"No se pudo enviar. Revise su conexión e intente otra vez.",
- done:n=>`Gracias, ${n}.`,doneP:"Un asesor de préstamos revisará sus respuestas y se comunicará con usted.",
- demoNote:"Esto es una demostración. No se envió ni se guardó ninguna información.",apply:"Continuar a la solicitud segura",restart:"Empezar de nuevo",
- sVal:"Valor de la casa",sOwe:"Lo que debe",sEst:"Estimado disponible",sSt:"Estado",
+ type:["¿Cómo es su propiedad?","",{single:"Casa",multi:"De 2 a 4 unidades",town:"Townhome o condo",mobile:"Casa móvil"}],
+ use:["¿Quién vive en ella?","",{primary:"Yo vivo ahí",second:"Es mi segunda casa",rental:"La rento a otros"}],
+ value:["¿Cuánto cree que vale hoy?","Mueva la barra o escriba la cantidad."],
+ owe:["¿Cuánto debe de la casa?","Sume todos los préstamos. Si ya está pagada, deje $0."],
+ cash:["¿Cuánto dinero le gustaría sacar?","Puede cambiar la cantidad después."],
+ goal:["¿En qué lo usaría?","",{debt:"Pagar deudas",reno:"Arreglar la casa",invest:"Comprar otra propiedad",reserve:"Tener un ahorro"},["other","Otra cosa"]],
+ credit:["¿Cómo está su crédito?","Con lo que usted crea es suficiente.",{low:"Menos de 620",fair:"620 a 679",good:"680 a 739",top:"740 o más"},["unk","No estoy seguro"]],
+ place:["¿Dónde está la propiedad?",""],who:["¿A quién le preparamos el estimado?",""],reach:["¿A qué número le llamamos?","Un asesor de préstamos revisará sus respuestas con usted."],
+ eqOwe:n=>`Podría tener disponible hasta <b>${n}</b>`,eqOver:n=>`El estimado es de hasta <b>${n}</b>. Puede pedir más y un asesor lo revisará.`,
+ zip:"Código postal",st:"Estado",pick:"Elija un estado",eZip:"Escriba los 5 números del código postal.",eSt:"Elija el estado.",noState:"Este prestamista todavía no trabaja en ese estado, así que no le pediremos sus datos.",
+ first:"Nombre",last:"Apellido",email:"Correo electrónico",phone:"Teléfono",eFirst:"Escriba su nombre.",eLast:"Escriba su apellido.",eEmail:"Revise el correo, por ejemplo nombre@correo.com.",ePhone:"Escriba un teléfono de 10 números.",
+ consent:l=>`Acepto que ${l} me llame y me envíe mensajes de texto a este número sobre mi solicitud, incluso con sistemas automáticos o voz artificial. No es obligatorio para obtener un préstamo. Pueden aplicar tarifas de mensajes y datos. Responda STOP para cancelar.`,theLender:"el prestamista",
+ send:"Ver mi estimado",sending:"Enviando…",fail:"No se pudo enviar. Revise su conexión e intente otra vez.",
+ done:n=>`Listo, ${n}.`,upTo:"Podría tener hasta",how:`Es el ${PCT}% del valor que nos dio, menos lo que debe. No es una oferta ni una aprobación. Un asesor de préstamos se comunicará con usted.`,
+ demoNote:"Esto es una demostración. No se envió ni se guardó ninguna información.",apply:"Seguir a la solicitud segura",restart:"Empezar de nuevo",
  legalDemo:"Página de demostración. Umbral es un nombre ficticio y aquí no se ofrece ningún préstamo.",
  discT:"Información importante",disc1:"El estimado es solo una ilustración. El monto, la tasa y los términos dependen del avalúo, el crédito, los ingresos y las reglas de cada estado. Todo préstamo está sujeto a aprobación.",disc2:"Un préstamo sobre el valor de la casa usa su propiedad como garantía. Si no hace los pagos, podría perderla.",
  privT:"Privacidad",priv:"Aquí va la política de privacidad del prestamista. Debe agregarse antes de usar esta página con clientes reales."},
- en:{title:"Home equity",h1:"Your house has been saving for you.",intro:"Seven short questions, then an estimate of what you could borrow against your home. This step doesn't check your credit.",
- estLab:"You may have access to up to",estHow:`Estimate: ${Math.round(CONFIG.maxLtv*100)}% of the home's value minus what you owe. Not an offer or an approval.`,
+ en:{title:"Home equity",h1:"Your house has been saving for you.",intro:"Answer a few questions and see what you could borrow. This step doesn't check your credit.",
  back:"Back",other:"Español",count:(a,b)=>`Question ${a} of ${b}`,next:"Continue",
- value:["What is your home worth today?","A rough figure is fine. Move the slider or type the amount."],
- owe:["How much do you still owe on it?","Add up every loan on the property. If it's paid off, leave $0."],
- goal:["What would you use the money for?","",{debt:"Pay off high-interest debt",reno:"Repair or expand the home",invest:"Buy another property",reserve:"Keep a reserve on hand",other:"Something else"}],
- use:["How do you use this property?","",{primary:"I live here",second:"It's my second home",rental:"I rent it out or it's an investment"}],
- credit:["How is your credit?","Your best guess is fine. We won't pull it now.",{top:"Excellent, 740 or higher",good:"Good, 680 to 739",fair:"Fair, 620 to 679",low:"Under 620",unk:"I'm not sure"}],
- state:["Which state is the home in?","The rules for these loans change from state to state."],pick:"Choose a state",pickErr:"Choose the state where the home is.",
- noState:"This lender doesn't work in that state yet, so we won't ask for your details.",
- contact:["Where should we send your estimate?","A loan officer will review your answers and tell you what options you have."],
- first:"First name",last:"Last name",email:"Email",phone:"Phone",
- eFirst:"Enter your first name.",eLast:"Enter your last name.",eEmail:"Check the email, for example name@email.com.",ePhone:"Enter a 10-digit phone number.",
- consent:l=>`I agree that ${l} may call and text me at this number about my request, including with automated systems or an artificial voice. This is not required to get a loan. Message and data rates may apply. Reply STOP to opt out.`,
- theLender:"the lender",send:"Send my request",sending:"Sending…",fail:"That didn't send. Check your connection and try again.",
- done:n=>`Thank you, ${n}.`,doneP:"A loan officer will review your answers and get in touch with you.",
- demoNote:"This is a demo. No information was sent or saved.",apply:"Continue to the secure application",restart:"Start over",
- sVal:"Home value",sOwe:"Amount owed",sEst:"Estimated access",sSt:"State",
+ type:["What kind of place is it?","",{single:"House",multi:"2 to 4 units",town:"Townhome or condo",mobile:"Manufactured home"}],
+ use:["Who lives there?","",{primary:"I do",second:"It's my second home",rental:"I rent it to others"}],
+ value:["What do you think it's worth today?","Move the slider or type the amount."],
+ owe:["How much do you owe on it?","Add up every loan. If it's paid off, leave $0."],
+ cash:["How much money would you like to take out?","You can change the amount later."],
+ goal:["What would you use it for?","",{debt:"Pay off debt",reno:"Fix up the home",invest:"Buy another property",reserve:"Build a cushion"},["other","Something else"]],
+ credit:["How is your credit?","Your best guess is enough.",{low:"Under 620",fair:"620 to 679",good:"680 to 739",top:"740 or higher"},["unk","I'm not sure"]],
+ place:["Where is the property?",""],who:["Who is this estimate for?",""],reach:["What number should we call?","A loan officer will go over your answers with you."],
+ eqOwe:n=>`You may have access to up to <b>${n}</b>`,eqOver:n=>`The estimate is up to <b>${n}</b>. You can ask for more and a loan officer will review it.`,
+ zip:"ZIP code",st:"State",pick:"Choose a state",eZip:"Enter the 5-digit ZIP code.",eSt:"Choose the state.",noState:"This lender doesn't work in that state yet, so we won't ask for your details.",
+ first:"First name",last:"Last name",email:"Email",phone:"Phone",eFirst:"Enter your first name.",eLast:"Enter your last name.",eEmail:"Check the email, for example name@email.com.",ePhone:"Enter a 10-digit phone number.",
+ consent:l=>`I agree that ${l} may call and text me at this number about my request, including with automated systems or an artificial voice. This is not required to get a loan. Message and data rates may apply. Reply STOP to opt out.`,theLender:"the lender",
+ send:"See my estimate",sending:"Sending…",fail:"That didn't send. Check your connection and try again.",
+ done:n=>`All set, ${n}.`,upTo:"You may have up to",how:`That's ${PCT}% of the value you gave us, minus what you owe. It isn't an offer or an approval. A loan officer will get in touch with you.`,
+ demoNote:"This is a demo. No information was sent or saved.",apply:"Go to the secure application",restart:"Start over",
  legalDemo:"Demonstration page. Umbral is a made-up name and no loan is offered here.",
  discT:"Important information",disc1:"The estimate is only an illustration. The amount, rate and terms depend on the appraisal, credit, income and each state's rules. All loans are subject to approval.",disc2:"A home equity loan uses your property as collateral. If you don't make the payments, you could lose it.",
  privT:"Privacy",priv:"The lender's privacy policy goes here. It must be added before this page is used with real customers."}
 };
+/* Original icons: P plum, R berry, W white */
+const P="#2e1a33",R="#8a2f5d",W="#fff",gauge=a=>`<path d="M8 50a28 28 0 0 1 56 0" fill="none" stroke="${P}" stroke-width="9"/><path d="M36 50 ${36+22*Math.cos(a)} ${50-22*Math.sin(a)}" stroke="${R}" stroke-width="5" stroke-linecap="round"/><circle cx="36" cy="50" r="5" fill="${R}"/>`;
+const roof=(x,y,w,h,f)=>`<path d="M${x} ${y+h*.45}L${x+w/2} ${y}l${w/2} ${h*.45}V${y+h}H${x}z" fill="${f}"/>`,bx=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const ICON={
+ single:roof(12,8,48,48,P)+bx(30,38,12,18,R)+bx(19,34,7,8,W)+bx(46,34,7,8,W),
+ multi:bx(12,8,48,48,P)+[18,32,46].map(x=>bx(x,15,8,8,W)+bx(x,28,8,8,W)).join("")+bx(20,42,10,14,R)+bx(42,42,10,14,R),
+ town:roof(5,16,21,40,P)+roof(26,8,21,48,R)+roof(47,16,21,40,P)+bx(12,44,7,12,W)+bx(33,42,7,14,W)+bx(54,44,7,12,W),
+ mobile:bx(4,22,64,26,P)+bx(2,18,68,5,R)+bx(11,29,12,9,W)+bx(47,29,14,9,W)+bx(30,28,10,20,R)+bx(10,48,5,8,P)+bx(57,48,5,8,P)+bx(27,48,16,4,P)+bx(25,52,20,4,P),
+ primary:roof(12,8,48,48,P)+`<path d="M36 48c-9-6-12-10-12-14 0-6 8-8 12-2 4-6 12-4 12 2 0 4-3 8-12 14z" fill="${W}"/>`,
+ second:`<circle cx="54" cy="16" r="11" fill="${R}"/>`+roof(6,18,42,38,P)+bx(22,40,10,16,W)+bx(2,56,68,3,P),
+ rental:roof(4,10,44,46,P)+bx(20,38,11,18,W)+`<circle cx="57" cy="26" r="9" fill="none" stroke="${R}" stroke-width="5"/><path d="M57 35v22m0-5h7m-7-8h6" stroke="${R}" stroke-width="5"/>`,
+ debt:bx(8,12,56,36,P)+bx(8,20,56,7,W)+bx(14,36,16,4,W)+`<path d="M44 6 32 58" stroke="${R}" stroke-width="6" stroke-linecap="round"/>`,
+ reno:bx(10,8,46,16,R)+`<path d="M56 16h8v14H36v8" fill="none" stroke="${P}" stroke-width="5"/>`+bx(31,38,10,20,P),
+ invest:roof(4,20,32,36,P)+roof(38,8,32,48,R)+bx(15,44,9,12,W)+bx(49,42,9,14,W),
+ reserve:bx(20,8,32,7,R)+`<rect x="14" y="17" width="44" height="41" rx="9" fill="${P}"/><circle cx="28" cy="47" r="6" fill="${W}"/><circle cx="43" cy="47" r="6" fill="${W}"/><circle cx="36" cy="35" r="6" fill="${W}"/>`,
+ low:gauge(2.7),fair:gauge(2),good:gauge(1.15),top:gauge(.45)
+};
 const STATES="AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming".split("|").map(s=>[s.slice(0,2),s.slice(3)]);
-const STEPS=["value","owe","goal","use","credit","state","contact"];
-const $=s=>document.querySelector(s), q=new URLSearchParams(location.search);
-const fresh=()=>({value:350000,owe:180000,goal:"",use:"",credit:"",state:"",first:"",last:"",email:"",phone:"",consent:false});
-let A=fresh(), i=0, lang=["es","en"].includes(q.get("lang"))?q.get("lang"):CONFIG.defaultLang;
-const source={};
-["utm_source","utm_medium","utm_campaign","utm_content","utm_term","ttclid","fbclid","gclid"].forEach(k=>{if(q.get(k))source[k]=q.get(k).slice(0,500)});
-const usd=n=>"$"+Math.round(n).toLocaleString("en-US");
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STEPS=["type","use","value","owe","cash","goal","credit","place","who","reach"];
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
+const fresh=()=>({type:"",use:"",value:350000,owe:180000,cash:50000,goal:"",credit:"",zip:"",st:"",first:"",last:"",email:"",phone:"",consent:false});
+let A=fresh(),i=0,lang=["es","en"].includes(q.get("lang"))?q.get("lang"):CONFIG.defaultLang;
+const source={};["utm_source","utm_medium","utm_campaign","utm_content","utm_term","ttclid","fbclid","gclid"].forEach(k=>{if(q.get(k))source[k]=q.get(k).slice(0,500)});
+const usd=n=>"$"+Math.round(n).toLocaleString("en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const est=()=>Math.max(0,Math.floor((A.value*CONFIG.maxLtv-A.owe)/1000)*1000);
-const lender=()=>esc(CONFIG.lenderName||T[lang].theLender);
-const served=()=>CONFIG.licensedStates==="ALL"||CONFIG.licensedStates.includes(A.state);
-
-function paint(){
-  $("#num").textContent=usd(est());
-  document.documentElement.style.setProperty("--p",Math.min(1,i/STEPS.length));
-}
-function head(k,n){const t=T[lang];return `${n?`<p class="count">${t.count(n,STEPS.length)}</p>`:""}<h2 tabindex="-1">${t[k][0]}</h2>${t[k][1]?`<p class="hint">${t[k][1]}</p>`:""}`}
+const head=k=>`<h2 tabindex="-1">${T[lang][k][0]}</h2>${T[lang][k][1]?`<p class="hint">${T[lang][k][1]}</p>`:""}`;
 
 function render(focus){
   const t=T[lang],k=STEPS[i],box=$("#step");
   document.documentElement.lang=lang;document.title=`${CONFIG.brand} · ${t.title}`;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
   $("#brand").textContent=CONFIG.brand;$("#demoTag").hidden=!DEMO;$("#lang").textContent=t.other;$("#lang").lang=lang==="es"?"en":"es";
-  $("#back").style.visibility=i>0&&i<STEPS.length?"visible":"hidden";
-  $("#shell").classList.toggle("later",i>0);
+  $("#hero").hidden=i>0;$("#top").hidden=!k;$("#back").style.visibility=i?"visible":"hidden";$("#count").textContent=k?t.count(i+1,STEPS.length):"";
+  $("#doors").innerHTML=STEPS.map((_,n)=>`<i class="${n<i?"on":""}"></i>`).join("");
   $("#legal").textContent=DEMO?t.legalDemo:[CONFIG.lenderName,CONFIG.nmls&&"NMLS "+CONFIG.nmls,"Equal Housing Lender"].filter(Boolean).join(" · ");
-  if(!k) done(box,t);
-  else if(k==="value"||k==="owe") money(box,k,t);
-  else if(k==="state") state(box,t);
-  else if(k==="contact") contact(box,t);
+  if(!k)done(box,t);else if(["value","owe","cash"].includes(k))money(box,k,t);else if(k==="place")place(box,t);else if(k==="who")who(box,t);else if(k==="reach")reach(box,t);
   else{
-    box.innerHTML=head(k,i+1)+`<div class="body opts">${Object.entries(t[k][2]).map(([v,l])=>`<button type="button" class="opt" data-v="${v}" aria-pressed="${A[k]===v}">${l}<svg viewBox="0 0 18 14" fill="none" stroke-width="2" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg></button>`).join("")}</div>`;
-    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{A[k]=b.dataset.v;next()});
+    const o=Object.entries(t[k][2]),x=t[k][3];
+    box.innerHTML=head(k)+`<div class="body tiles ${o.length===3?"three":""}" style="--n:${o.length}">${o.map(([v,l])=>`<button type="button" class="tile" data-v="${v}" aria-pressed="${A[k]===v}"><svg viewBox="0 0 72 60" aria-hidden="true">${ICON[v]}</svg><span>${l}</span></button>`).join("")}</div>${x?`<button type="button" class="plain alt" data-v="${x[0]}">${x[1]}</button>`:""}`;
+    box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{A[k]=b.dataset.v;next()});
   }
-  paint();
   if(focus){box.querySelector("h2").focus({preventScroll:true});scrollTo(0,0)}
 }
-function next(){i++;render(true);track("step_"+i)}
+function next(){i++;render(true)}
 
 function money(box,k,t){
-  const max=()=>k==="value"?2000000:A.value, min=k==="value"?50000:0;
-  if(k==="owe")A.owe=Math.min(A.owe,A.value);
-  box.innerHTML=head(k,i+1)+`<div class="body"><div class="money"><span aria-hidden="true">$</span><input id="amt" inputmode="numeric" autocomplete="off" aria-label="${t[k][0]}"></div>
-  <input type="range" id="rng" min="${min}" max="${max()}" step="5000" aria-label="${t[k][0]}"><div class="ends"><span>${usd(min)}</span><span>${usd(max())}${k==="value"?"+":""}</span></div>
-  <button class="go" type="button" id="go">${t.next}</button></div>`;
-  const a=$("#amt"),r=$("#rng"),show=()=>{a.value=A[k].toLocaleString("en-US");r.value=A[k]};show();
-  r.setAttribute("aria-valuetext",usd(A[k]));
-  r.oninput=()=>{A[k]=Math.min(+r.value,max());a.value=A[k].toLocaleString("en-US");r.setAttribute("aria-valuetext",usd(A[k]));paint()};
-  a.oninput=()=>{const d=a.value.replace(/\D/g,"").slice(0,8);a.value=d?(+d).toLocaleString("en-US"):"";A[k]=+d;r.value=+d;paint()};
-  const settle=()=>{A[k]=Math.max(min,k==="owe"?Math.min(A.owe,A.value):A[k]);show();paint()};
-  a.onblur=settle;a.onkeydown=e=>{if(e.key==="Enter"){settle();next()}};
-  $("#go").onclick=()=>{settle();next()};
+  const min={value:50000,owe:0,cash:10000}[k],max=()=>({value:2000000,owe:A.value,cash:500000})[k];
+  A[k]=Math.min(max(),Math.max(min,A[k]));
+  box.innerHTML=head(k)+`<div class="body slide"><div class="money"><span aria-hidden="true">$</span><input id="amt" inputmode="numeric" autocomplete="off" aria-label="${t[k][0]}"></div>
+  <input type="range" id="rng" min="${min}" max="${max()}" step="5000" aria-label="${t[k][0]}"><div class="ends"><span>${usd(min)}</span><span>${usd(max())}</span></div>
+  ${k==="value"?"":`<p class="eq" id="eq" aria-live="polite"></p>`}<button class="go" type="button" id="go">${t.next}</button></div>`;
+  const a=$("#amt"),r=$("#rng"),eq=()=>{r.setAttribute("aria-valuetext",usd(A[k]));if($("#eq"))$("#eq").innerHTML=(k==="cash"&&A.cash>est()?t.eqOver:t.eqOwe)(usd(est()))},fit=()=>{a.style.width=Math.max(2,a.value.length*.6+.15)+"em"},txt=()=>{a.value=A[k].toLocaleString("en-US");fit()};
+  txt();r.value=A[k];eq();
+  r.oninput=()=>{A[k]=Math.min(+r.value,max());txt();eq()};
+  a.oninput=()=>{const d=a.value.replace(/\D/g,"").slice(0,7);a.value=d?(+d).toLocaleString("en-US"):"";A[k]=+d;r.value=+d;fit();eq()};
+  const settle=()=>{A[k]=Math.min(max(),Math.max(min,A[k]));txt();r.value=A[k];eq()};
+  a.onblur=settle;a.onkeydown=e=>{if(e.key==="Enter"){settle();next()}};$("#go").onclick=()=>{settle();next()};
 }
-function state(box,t){
-  box.innerHTML=head("state",i+1)+`<form class="body" novalidate><div class="f"><label for="st">${t.sSt}</label><select id="st" autocomplete="address-level1"><option value="">${t.pick}</option>${STATES.map(([c,n])=>`<option value="${c}" ${A.state===c?"selected":""}>${n}</option>`).join("")}</select><p class="msg" id="stm" role="alert" hidden></p></div><button class="go">${t.next}</button></form>`;
-  box.querySelector("form").onsubmit=e=>{e.preventDefault();A.state=$("#st").value;
-    const m=$("#stm");if(!A.state||!served()){m.textContent=A.state?t.noState:t.pickErr;m.hidden=false;$("#st").parentNode.classList.add("bad");$("#st").focus();return}next()};
+const field=(id,type,ac,extra="")=>`<div class="f" id="w-${id}"><label for="${id}">${T[lang][id]}</label><input id="${id}" type="${type}" autocomplete="${ac}" value="${esc(A[id])}" aria-describedby="m-${id}" ${extra}><p class="msg" id="m-${id}" hidden></p></div>`;
+function bind(ids){ids.forEach(id=>$("#"+id).oninput=e=>{A[id]=e.target.value;$("#w-"+id).classList.remove("bad");$("#m-"+id).hidden=true;e.target.setAttribute("aria-invalid",false)})}
+function check(errs){let bad;for(const id in errs){const e=errs[id],m=$("#m-"+id);$("#w-"+id).classList.toggle("bad",!!e);$("#"+id).setAttribute("aria-invalid",!!e);m.hidden=!e;m.textContent=e||"";if(e&&!bad)bad=id}if(bad)$("#"+bad).focus();return !bad}
+function place(box,t){
+  box.innerHTML=head("place")+`<form class="body" novalidate>${field("zip","text","postal-code",'inputmode="numeric" maxlength="5"')}<div class="f" id="w-st"><label for="st">${t.st}</label><select id="st" autocomplete="address-level1" aria-describedby="m-st"><option value="">${t.pick}</option>${STATES.map(([c,n])=>`<option value="${c}" ${A.st===c?"selected":""}>${n}</option>`).join("")}</select><p class="msg" id="m-st" hidden></p></div><button class="go" id="go">${t.next}</button></form>`;
+  bind(["zip","st"]);
+  box.querySelector("form").onsubmit=e=>{e.preventDefault();const ok=CONFIG.licensedStates==="ALL"||CONFIG.licensedStates.includes(A.st);if(check({zip:!/^\d{5}$/.test(A.zip.trim())&&t.eZip,st:!A.st?t.eSt:!ok&&t.noState}))next()};
 }
-function contact(box,t){
-  const f=(id,type,ac)=>`<div class="f" id="w-${id}"><label for="${id}">${t[id]}</label><input id="${id}" type="${type}" autocomplete="${ac}" value="${esc(A[id])}" aria-describedby="m-${id}"><p class="msg" id="m-${id}" hidden></p></div>`;
-  box.innerHTML=head("contact",i+1)+`<form class="body" novalidate><div class="two">${f("first","text","given-name")}${f("last","text","family-name")}</div>${f("email","email","email")}${f("phone","tel","tel-national")}
-  <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
-  <label class="consent"><input type="checkbox" id="consent" ${A.consent?"checked":""}><span>${t.consent(lender())}</span></label>
-  <button class="go" id="go">${t.send}</button><p class="msg" id="fail" role="alert" hidden>${t.fail}</p></form>`;
-  ["first","last","email","phone"].forEach(id=>$("#"+id).oninput=e=>{A[id]=e.target.value});
-  $("#consent").onchange=e=>{A.consent=e.target.checked};
-  box.querySelector("form").onsubmit=async e=>{
-    e.preventDefault();
-    const digits=A.phone.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
-    const errs={first:!A.first.trim()&&t.eFirst,last:!A.last.trim()&&t.eLast,email:!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(A.email.trim())&&t.eEmail,phone:!/^[2-9]\d{9}$/.test(digits)&&t.ePhone};
-    let firstBad;
-    for(const id in errs){const bad=!!errs[id],m=$("#m-"+id);$("#w-"+id).classList.toggle("bad",bad);$("#"+id).setAttribute("aria-invalid",bad);m.hidden=!bad;m.textContent=errs[id]||"";if(bad&&!firstBad)firstBad=id}
-    if(firstBad){$("#"+firstBad).focus();return}
+function who(box,t){
+  box.innerHTML=head("who")+`<form class="body" novalidate>${field("first","text","given-name")}${field("last","text","family-name")}${field("email","email","email")}<button class="go" id="go">${t.next}</button></form>`;
+  bind(["first","last","email"]);
+  box.querySelector("form").onsubmit=e=>{e.preventDefault();if(check({first:!A.first.trim()&&t.eFirst,last:!A.last.trim()&&t.eLast,email:!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(A.email.trim())&&t.eEmail}))next()};
+}
+function reach(box,t){
+  const consent=t.consent(CONFIG.lenderName||t.theLender);
+  box.innerHTML=head("reach")+`<form class="body" novalidate>${field("phone","tel","tel-national")}<div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="consent"><input type="checkbox" id="consent" ${A.consent?"checked":""}><span>${esc(consent)}</span></label><button class="go" id="go">${t.send}</button><p class="msg" id="fail" role="alert" hidden>${t.fail}</p></form>`;
+  bind(["phone"]);$("#consent").onchange=e=>{A.consent=e.target.checked};
+  box.querySelector("form").onsubmit=async e=>{e.preventDefault();
+    const d=A.phone.replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");if(!check({phone:!/^[2-9]\d{9}$/.test(d)&&t.ePhone}))return;
     if($("#website").value){next();return}
     if(!DEMO){
       const b=$("#go");b.disabled=true;b.textContent=t.sending;$("#fail").hidden=true;
-      const lead={first_name:A.first.trim(),last_name:A.last.trim(),email:A.email.trim(),phone:"+1"+digits,language:lang,property_state:A.state,home_value:A.value,mortgage_balance:A.owe,estimated_equity:est(),goal:A.goal,property_use:A.use,credit_range:A.credit,contact_consent:A.consent,consent_text:t.consent(CONFIG.lenderName||t.theLender),submitted_at:new Date().toISOString(),page:location.origin+location.pathname,...source};
-      try{const r=await fetch(CONFIG.webhookUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(lead)});if(!r.ok)throw 0}
-      catch{b.disabled=false;b.textContent=t.send;$("#fail").hidden=false;return}
+      const lead={first_name:A.first.trim(),last_name:A.last.trim(),email:A.email.trim(),phone:"+1"+d,language:lang,property_type:A.type,property_use:A.use,property_zip:A.zip.trim(),property_state:A.st,home_value:A.value,mortgage_balance:A.owe,cash_requested:A.cash,estimated_equity:est(),goal:A.goal,credit_range:A.credit,contact_consent:A.consent,consent_text:consent,submitted_at:new Date().toISOString(),page:location.origin+location.pathname,...source};
+      try{const r=await fetch(CONFIG.webhookUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(lead)});if(!r.ok)throw 0}catch{b.disabled=false;b.textContent=t.send;$("#fail").hidden=false;return}
       track("lead");
     }
-    next();
-  };
+    next()};
 }
 function done(box,t){
-  box.innerHTML=`<h2 tabindex="-1">${t.done(esc(A.first.trim()))}</h2><p class="hint">${t.doneP}</p>
-  <dl class="sum">${[[t.sVal,usd(A.value)],[t.sOwe,usd(A.owe)],[t.sSt,(STATES.find(s=>s[0]===A.state)||["",""])[1]],[t.sEst,usd(est())]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
-  ${DEMO?`<p class="note">${t.demoNote}</p>`:""}
-  ${CONFIG.applyUrl?`<div><a class="go" href="${esc(CONFIG.applyUrl)}" rel="noopener">${t.apply}</a></div>`:""}
-  ${DEMO?`<div><button class="plain" type="button" id="again">${t.restart}</button></div>`:""}`;
+  box.innerHTML=`<h2 tabindex="-1" style="margin-top:34px">${t.done(esc(A.first.trim()))}</h2><div class="open"><span>${t.upTo}</span><b>${usd(est())}</b></div><p class="how">${t.how}</p>
+  ${CONFIG.applyUrl?`<a class="go" href="${esc(CONFIG.applyUrl)}" rel="noopener">${t.apply}</a>`:""}${DEMO?`<p class="note">${t.demoNote}</p><button class="plain" type="button" id="again">${t.restart}</button>`:""}`;
   if($("#again"))$("#again").onclick=()=>{A=fresh();i=0;render(true)};
 }
 
